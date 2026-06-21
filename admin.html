@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadFlow Dashboard</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="dashboard">
+
+        <!-- Sidebar -->
+
+        <aside class="sidebar">
+
+            <h2>📈 LeadFlow</h2>
+
+            <ul>
+                <li>Dashboard</li>
+                <li>Leads</li>
+                <li>Follow Ups</li>
+                <li>Reports</li>
+                <li>Settings</li>
+            </ul>
+
+        </aside>
+
+        <!-- Main Content -->
+
+        <main class="main-content">
+
+            <h1>Dashboard Overview</h1>
+            <div class="top-bar">
+
+    <input
+        type="text"
+        placeholder="Search leads"
+        class="search-box"
+    >
+
+    <button class="add-btn" id="topAddLeadBtn">
+        + Add Lead
+    </button>
+
+</div>
+
+            <div class="cards">
+
+                <div class="card">
+                    <h2 id="totalLeads">125</h2>
+                    <p>Total Leads</p>
+                </div>
+
+                <div class="card">
+                    <h2>32</h2>
+                    <p>New Leads</p>
+                </div>
+
+                <div class="card">
+                    <h2>78</h2>
+                    <p>Contacted</p>
+                </div>
+
+                <div class="card">
+                    <h2>45</h2>
+                    <p>Successful</p>
+                </div>
+
+            </div>
+
+<!-- Analytics Section -->
+
+<div class="analytics">
+
+    <h2>Lead Growth Analytics</h2>
+
+    <div class="chart">
+
+        <div class="bar">
+            <div class="fill jan"></div>
+            <span>Jan</span>
+        </div>
+
+        <div class="bar">
+            <div class="fill feb"></div>
+            <span>Feb</span>
+        </div>
+
+        <div class="bar">
+            <div class="fill mar"></div>
+            <span>Mar</span>
+        </div>
+
+        <div class="bar">
+            <div class="fill apr"></div>
+            <span>Apr</span>
+        </div>
+
+        <div class="bar">
+            <div class="fill may"></div>
+            <span>May</span>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="cards">
+    
+</div>
+
+<!-- Analytics Section -->
+
+<div class="analytics">
+    
+</div>
+
+<!-- Follow Ups -->
+
+<div class="follow-ups" id="followUpsContainer">
+
+    <h2>Upcoming Follow-Ups</h2>
+
+    <div class="follow-card">
+        <h3>📞 Daswanth</h3>
+        <p>Tomorrow • 10:00 AM</p>
+    </div>
+
+    <div class="follow-card">
+        <h3>📞 Mohan Krishna</h3>
+        <p>Today • 4:30 PM</p>
+    </div>
+
+    <div class="follow-card">
+        <h3>📞 Syam Chandan</h3>
+        <p>Monday • 11:00 AM</p>
+    </div>
+
+</div>
+<!-- Quick Actions -->
+
+<div class="quick-actions">
+
+    <h2>Quick Actions</h2>
+
+    <div class="action-buttons">
+
+        <button id="addLeadBtn">➕ Add Lead</button>
+
+        <button id="followUpBtn">📅 Schedule Follow-Up</button>
+
+        <button id="reportBtn">📊 Generate Report</button>
+
+        <button id="exportBtn">📤 Export Data</button>
+
+    </div>
+
+</div>
+<!-- Lead Details -->
+
+<div class="lead-details">
+
+    <h2>Lead Details</h2>
+
+    <div class="detail-card">
+
+        <p><strong>Name:</strong> Daswanth</p>
+
+        <p><strong>Email:</strong> daswanth@email.com</p>
+
+        <p><strong>Phone:</strong> +91 9876543210</p>
+
+        <p><strong>Status:</strong> Contacted</p>
+
+        <p><strong>Business:</strong> Daswanth Solutions</p>
+
+        <div class="notes">
+
+            <h3>Notes</h3>
+
+            <p>
+                Interested in premium CRM plan.
+                Requested a product demonstration next week.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Recent Leads -->
+
+<div class="recent-leads">
+</div>
+            <div class="recent-leads">
+
+                <h2>Recent Leads</h2>
+
+                <table>
+                    <tbody id="leadTable">
+
+
+                    <tr>
+                        <th>Name</th>
+                        <th>Status</th>
+                    </tr>
+
+                    <tr>
+                        <td>Daswanth</td>
+                        <td><span class="status new">New</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Mohan Krishna</td>
+                        <td><span class="status contacted">Contacted</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Syam Chandan</td>
+                        <td><span class="status successful">Successful</span></td>
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </main>
+
+    </div>
+    <!-- Report Modal -->
+
+<div id="reportModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>📊 LeadFlow Report</h2>
+
+        <div id="reportContent"></div>
+
+        <button id="closeModal">Close</button>
+
+    </div>
+
+</div>
+<!-- Add Lead Modal -->
+
+<div id="leadModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Add New Lead</h2>
+
+        <input type="text" id="leadName" placeholder="Lead Name">
+
+        <select id="leadStatus">
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Successful">Successful</option>
+        </select>
+
+        <div class="modal-buttons">
+
+            <button id="saveLeadBtn">
+                Save Lead
+            </button>
+
+            <button id="cancelLeadBtn">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Follow-Up Modal -->
+
+<div id="followUpModal" class="modal">
+
+    <div class="modal-content">
+
+        <h2>Schedule Follow-Up</h2>
+
+        <input
+            type="text"
+            id="followLeadName"
+            placeholder="Lead Name"
+        >
+
+        <input
+            type="date"
+            id="followDate"
+        >
+
+        <input
+            type="time"
+            id="followTime"
+        >
+
+        <div class="modal-buttons">
+
+            <button id="saveFollowBtn">
+                Schedule
+            </button>
+
+            <button id="cancelFollowBtn">
+                Cancel
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+<script src="admin.js"></script>
+</body>
+</html>
